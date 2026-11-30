@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TogetherPlan</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">Together<span>Plan</span></div>
+        <p class="subtitle">Organizare în echipă</p>
+
+        <div class="menu-title">SPAȚIU DE LUCRU</div>
+
+        <nav>
+            <a href="#dashboard" class="active">▦ Dashboard</a>
+            <a href="#tasks">✓ Sarcinile grupului</a>
+            <a href="#add-task">＋ Adaugă sarcină</a>
+        </nav>
+
+        <div class="team">
+            <h4>Echipa mea</h4>
+            <p>Raluca</p>
+            <p>Edward</p>
+            <p>Daria</p>
+        </div>
+
+        <div class="sidebar-footer">
+            TogetherPlan © 2026
+        </div>
+    </aside>
+
+    <main>
+        <header id="dashboard">
+            <div>
+                <h1>Dashboard</h1>
+                <p class="muted">
+                    Planificăm mai ușor, împreună.
+                </p>
+            </div>
+
+            <span id="connectionStatus" class="connection">
+                Se conectează...
+            </span>
+        </header>
+
+        <section class="welcome">
+            <h2>Bine ai venit în TogetherPlan!</h2>
+            <p>Organizează activitățile, distribuie responsabilitățile și urmărește progresul echipei.</p>
+        </section>
+
+        <section class="stats">
+            <article class="stat">
+                <span>Total sarcini</span>
+                <h2 id="totalCount">0</h2>
+                <small>Toate activitățile</small>
+            </article>
+
+            <article class="stat orange">
+                <span>În așteptare</span>
+                <h2 id="pendingCount">0</h2>
+                <small>Sarcini nefinalizate</small>
+            </article>
+
+            <article class="stat green">
+                <span>Finalizate</span>
+                <h2 id="doneCount">0</h2>
+                <small>Sarcini completate</small>
+            </article>
+        </section>
+
+        <section class="progress-panel">
+            <div class="progress-header">
+                <strong>Progresul echipei</strong>
+                <span id="progressText">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar"></div>
+            </div>
+        </section>
+
+        <div class="workspace">
+            <section class="panel" id="add-task">
+                <h2>Adaugă o sarcină</h2>
+                <p class="muted">Completează detaliile activității.</p>
+
+                <form id="taskForm">
+                    <label for="title">Denumirea sarcinii</label>
+                    <input type="text" id="title"
+                           placeholder="Ex: Pregătirea proiectului"
+                           maxlength="100" required>
+
+                    <label for="assignedTo">Responsabil</label>
+                    <select id="assignedTo" required>
+                        <option value="">Alege un membru</option>
+                        <option value="Raluca">Raluca</option>
+                        <option value="Edward">Edward</option>
+                        <option value="Daria">Daria</option>
+                    </select>
+
+                    <label for="dueDate">Termen-limită</label>
+                    <input type="date" id="dueDate" required>
+
+                    <button class="primary" type="submit"
+                            id="submitButton">
+                        + Adaugă sarcina
+                    </button>
+                </form>
+
+                <p id="formMessage" role="status"></p>
+            </section>
+
+            <section class="panel" id="tasks">
+                <h2>Sarcinile grupului</h2>
+                <p class="muted">Gestionează activitățile echipei.</p>
+
+                <input type="search" id="searchInput"
+                       placeholder="Caută o sarcină...">
+
+                <div class="filters">
+                    <button class="filter active" data-filter="all">
+                        Toate
+                    </button>
+                    <button class="filter" data-filter="pending">
+                        În așteptare
+                    </button>
+                    <button class="filter" data-filter="done">
+                        Finalizate
+                    </button>
+                </div>
+
+                <p id="listMessage" role="status"></p>
+                <div id="taskList"></div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
