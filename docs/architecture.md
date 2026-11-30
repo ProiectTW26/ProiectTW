@@ -108,3 +108,77 @@ Arhitectura este proiectată pentru un prototip destinat grupurilor mici.
 Funcționalitățile secundare, precum calendarul și cheltuielile, pot fi implementate după finalizarea funcționalităților obligatorii.
 
 În viitor, aplicația ar putea include notificări, integrarea cu servicii externe și o bază de date adaptată unui număr mai mare de utilizatori.
+
+## Componenta frontend
+
+Componenta frontend a aplicației TogetherPlan este dezvoltată utilizând HTML5, CSS3 și JavaScript.
+
+Interfața oferă utilizatorilor un spațiu centralizat pentru organizarea și gestionarea activităților desfășurate în cadrul unui grup.
+
+### Structura componentei
+
+Componenta frontend este organizată în directorul `public`, care conține următoarele fișiere:
+
+- `index.html` – definește structura paginii, meniul de navigare, dashboard-ul formularul pentru adăugarea sarcinilor și lista activităților.
+- `style.css` – definește aspectul vizual al aplicației, organizarea elementelor și adaptarea interfeței la diferite dimensiuni ale ecranului.
+- `app.js` – gestionează logica interfeței, evenimentele utilizatorului, validarea datelor, actualizarea statisticilor și comunicarea cu API-ul.
+
+### Funcționalități
+
+- Adăugarea sarcinilor în cadrul unui grup.
+- Consultarea sarcinilor existente.
+- Selectarea membrului responsabil.
+- Stabilirea termenului-limită.
+- Modificarea statusului unei sarcini.
+- Redeschiderea sarcinilor finalizate.
+- Filtrarea sarcinilor în funcție de status.
+- Căutarea după denumire sau responsabil.
+- Calcularea statisticilor și a progresului echipei.
+- Validarea datelor introduse în formular.
+- Afișarea mesajelor de succes și de eroare.
+
+### Comunicarea dintre frontend și backend
+
+Comunicarea este realizată prin intermediul Fetch API, utilizând cereri HTTP și date în format JSON.
+
+Interfața utilizează următoarele endpoint-uri:
+
+| Metodă | Endpoint | Descriere |
+|---|---|---|
+| GET | /api/tasks?groupId=1 | Consultarea sarcinilor grupului |
+| POST | /api/tasks | Adăugarea unei sarcini |
+| PATCH | /api/tasks/:id | Modificarea statusului unei sarcini |
+
+Datele utilizate pentru reprezentarea unei sarcini sunt:
+
+- id – identificatorul unic;
+- groupId – identificatorul grupului;
+- title – denumirea sarcinii;
+- assignedTo – membrul responsabil;
+- dueDate – termenul-limită;
+- status – starea sarcinii.
+
+Statusul unei sarcini poate avea valorile `pending` sau `done`.
+
+### Fluxul de utilizare
+
+Utilizatorul completează formularul de adăugare a unei sarcini. Datele sunt validate la nivelul interfeței și transmise printr-o cerere HTTP POST.
+
+Lista sarcinilor este obținută printr-o cerere GET, iar modificarea statusului este transmisă printr-o cerere PATCH.
+
+Interfața actualizează lista activităților,
+statisticile și progresul echipei.
+
+### Validarea datelor și tratarea erorilor
+
+Formularul verifică completarea câmpurilor obligatorii și lungimea denumirii sarcinii, care trebuie să fie cuprinsă între 3 și 100 de caractere.
+
+În cazul unor date invalide sau al unei erori de comunicare cu serverul, interfața afișează un mesaj corespunzător utilizatorului.
+
+### Modul demonstrativ
+
+Aplicația dispune de un mod demonstrativ care utilizează localStorage pentru testarea independentă a componentei frontend.
+
+Acest mod permite verificarea funcționalităților interfeței fără conectarea la server.
+
+Activarea și dezactivarea modului demonstrativ se realizează prin constanta DEMO_MODE din app.js.
