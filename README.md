@@ -1,3 +1,4 @@
+
 # TogetherPlan
 
 ## Descrierea proiectului
@@ -31,9 +32,18 @@ Obiective:
 - **Câdu Daria Maria** – proiectarea și gestionarea bazei de date.
 - **Arinton Raluca-Ioana** – dezvoltarea frontend-ului și realizarea interfeței utilizatorului.
 
-## Funcționalități implementate (prototip)
+## Funcționalități propuse
 
-### Frontend
+1. Înregistrare și autentificare utilizatori.
+2. Creare, modificare, atribuire și finalizare sarcini.
+3. Creare și gestionare liste colaborative de cumpărături.
+4. Vizualizarea activităților și termenelor-limită într-un calendar.
+5. Înregistrarea și consultarea cheltuielilor comune.
+
+Prioritate principală: autentificare, sarcini și liste colaborative. Calendarul și bugetul sunt funcționalități secundare.
+
+## Funcționalități frontend implementate
+
 - Dashboard pentru monitorizarea activităților grupului.
 - Adăugarea și consultarea sarcinilor.
 - Atribuirea sarcinilor membrilor echipei.
@@ -41,117 +51,87 @@ Obiective:
 - Finalizarea și redeschiderea sarcinilor.
 - Filtrarea sarcinilor în funcție de status.
 - Căutarea sarcinilor după denumire sau responsabil.
-- Afișarea statisticilor și a progresului echipei.
+- Afișarea statisticilor privind sarcinile.
+- Calcularea și afișarea progresului echipei.
 - Validarea datelor introduse în formular.
-- Interfață responsive.
-
-### Backend și persistență
-- API REST (Express) pentru sarcini, grupuri, liste de cumpărături, cheltuieli și autentificare.
-- Validarea datelor de intrare și răspunsuri de eroare consistente (JSON `{ "message": "..." }`).
-- Bază de date SQLite (prin **sql.js** – SQLite compilat în WebAssembly, fără dependențe native).
-- Fișier persistent: `db/togetherplan.db`.
-- Date de probă (grup „Apartament 12”, 4 utilizatori, sarcini, listă de cumpărături, cheltuieli).
-- Flux end-to-end: formular → `POST /api/tasks` → SQLite → `GET /api/tasks` → interfață.
+- Afișarea mesajelor de succes și de eroare.
+- Interfață responsive, adaptată diferitelor dimensiuni ale ecranului.
+- Modul demonstrativ cu păstrarea locală a datelor.
 
 ## Tehnologii
 
-| Strat        | Tehnologie                          |
-|--------------|-------------------------------------|
-| Frontend     | HTML5, CSS3, JavaScript (Fetch API) |
-| Backend      | Node.js, Express                    |
-| Persistență  | SQLite (sql.js)                     |
-| Auth (prototip) | bcryptjs (hash parole)           |
-| Versionare   | Git / GitHub                        |
+### Frontend
 
-## Structura proiectului
+- HTML5 – structura paginilor web.
+- CSS3 – aspectul vizual și organizarea interfeței.
+- JavaScript – interactivitatea și logica interfeței.
+- Fetch API – comunicarea cu backend-ul.
+- LocalStorage – stocarea datelor în modul demonstrativ.
 
-```
-TogetherPlan/
-├── package.json
-├── README.md
-├── backend/
-│   ├── server.js      # API REST + servire statică
-│   ├── db.js          # wrapper sql.js + salvare pe disc
-│   └── init-db.js     # creare schema + date de probă
-├── db/
-│   ├── schema.sql     # definiția tabelelor
-│   └── togetherplan.db  # generat la init-db / la prima rulare
-├── public/
-│   ├── index.html
-│   ├── style.css
-│   └── app.js         # DEMO_MODE = false → API real
-└── docs/
-    ├── architecture.md
-    ├── data-model.md
-    ├── testing.md
-    ├── requirements.md
-    ├── use-cases.md
-    ├── implementation-plan.md
-    └── wireframes/
-```
+### Backend și persistență
 
-## Instalare și rulare
+- Node.js – mediul de execuție pentru server.
+- Express – dezvoltarea API-ului REST.
+- SQLite – stocarea persistentă a datelor.
 
-### Cerințe
-- Node.js ≥ 18
-- npm
+### Versionare
 
-### Pași
+- Git și GitHub – gestionarea codului-sursă și colaborarea între membrii echipei.
 
-```bash
-# 1. Instalare dependențe
-npm install
+## Structura componentei frontend
 
-# 2. Inițializare bază de date (schema + date de probă)
-npm run init-db
+    public/
+        index.html
+        style.css
+        app.js
 
-# 3. Pornire server (API + frontend)
-npm start
-```
+Fișierul index.html definește structura interfeței, style.css gestionează aspectul vizual, iar app.js conține logica interfeței, validarea datelor și comunicarea cu API-ul.
 
-Aplicația este disponibilă la: **http://localhost:3000**
+## Comunicarea cu API-ul
 
-API health: http://localhost:3000/api/health
+| Metodă HTTP | Endpoint | Descriere |
+|---|---|---|
+| GET | /api/tasks?groupId=1 | Consultarea sarcinilor grupului |
+| POST | /api/tasks | Adăugarea unei sarcini |
+| PATCH | /api/tasks/:id | Modificarea statusului unei sarcini |
 
-### Conturi de test (după `npm run init-db`)
+Comunicarea utilizează cereri HTTP și date în format JSON.
 
-| Email              | Parolă    |
-|--------------------|-----------|
-| alex@example.com   | parola123 |
-| maria@example.com  | parola123 |
-| ion@example.com    | parola123 |
-| elena@example.com  | parola123 |
+## Instalarea și rularea frontend-ului
 
-Grup de probă: **Apartament 12** (id = 1), folosit de frontend (`GROUP_ID = 1`).
+Pentru rularea independentă a componentei frontend este necesară instalarea Python 3.
 
-### Modul demonstrativ (fără backend)
+Din directorul principal al proiectului se execută următoarea comandă:
 
-În `public/app.js` setează `DEMO_MODE = true` și servește doar frontend-ul:
+    python -m http.server 5500 --directory public
 
-```bash
-python -m http.server 5500 --directory public
-```
+Aplicația este disponibilă în browser la adresa:
 
-## Endpoint-uri principale (folosite de frontend)
+http://localhost:5500
 
-| Metodă | Endpoint                    | Descriere                          |
-|--------|-----------------------------|------------------------------------|
-| GET    | /api/tasks?groupId=1        | Lista sarcinilor grupului          |
-| POST   | /api/tasks                  | Creare sarcină                     |
-| PATCH  | /api/tasks/:id              | Actualizare status (`pending`/`done`) |
+Modul demonstrativ este controlat prin constanta DEMO_MODE din fișierul public/app.js.
 
-Alte endpoint-uri disponibile: autentificare, grupuri, liste de cumpărături, cheltuieli, calendar. Detalii în [docs/data-model.md](docs/data-model.md).
+- true – rularea independentă a interfeței, utilizând localStorage.
+- false – comunicarea cu API-ul prin serverul backend.
+
+## Testarea aplicației
+
+Componenta frontend a fost verificată prin executarea a opt scenarii de testare în modul demonstrativ. Toate scenariile au fost finalizate cu succes.
+
+Testele acoperă adăugarea și consultarea sarcinilor, modificarea statusului, actualizarea statisticilor, filtrarea, căutarea, validarea datelor și păstrarea informațiilor după reîncărcarea paginii.
 
 ## Documentație
 
-- [Cerințe](docs/requirements.md)
+- [Cerințe funcționale și nefuncționale](docs/requirements.md)
 - [Scenarii de utilizare](docs/use-cases.md)
-- [Wireframe-uri](docs/wireframes/)
-- [Arhitectură](docs/architecture.md)
-- [Model de date și API](docs/data-model.md)
-- [Plan de implementare](docs/implementation-plan.md)
-- [Testare](docs/testing.md)
+- [Wireframe-uri și navigare](docs/wireframes/)
+- [Arhitectura aplicației](docs/architecture.md)
+- [Modelul de date și endpoint-uri](docs/data-model.md)
+- [Planul de implementare](docs/implementation-plan.md)
+- [Scenarii și rezultate de testare](docs/testing.md)
 
 ## Stadiul proiectului
 
-Etapa 3 – Prototip funcțional cu flux end-to-end (frontend ↔ backend ↔ SQLite) pentru gestionarea sarcinilor.
+Etapa 3 – Implementarea prototipului funcțional.
+
+Componenta frontend este implementată și testată în modul demonstrativ.
