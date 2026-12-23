@@ -1,14 +1,12 @@
-
 # Arhitectura aplicației TogetherPlan
 
 ## Arhitectură generală
 
-TogetherPlan utilizează o arhitectură client-server,
-organizată în trei componente principale:
+TogetherPlan utilizează o arhitectură client-server, organizată în trei componente principale:
 
 - Frontend – interfața utilizatorului.
 - Backend – logica aplicației și API-ul REST.
-- Bază de date – persistența informațiilor.
+- Bază de date – stocarea persistentă a informațiilor.
 
 ## Diagrama arhitecturii
 
@@ -26,90 +24,77 @@ flowchart TD
 
 Componenta frontend este organizată în directorul `public`.
 
-- `index.html` definește ecranele și formularele aplicației.
-- `style.css` asigură designul responsive.
-- `app.js` gestionează autentificarea, navigarea,
-  dashboard-ul, sarcinile, grupurile, cumpărăturile,
-  calendarul, cheltuielile și comunicarea cu backend-ul.
-- `management.js` gestionează formularul de editare
-  a sarcinilor, administrarea grupurilor, importul CSV
-  și integrarea autentificării bazate pe sesiune.
+- `index.html` definește structura paginilor și formularele aplicației.
+- `style.css` gestionează aspectul vizual și designul responsive.
+- `app.js` gestionează autentificarea, navigarea, dashboard-ul, sarcinile, grupurile, cumpărăturile, calendarul, cheltuielile și comunicarea cu backend-ul.
 
-Interfața utilizează elemente HTML semantice, etichete
-asociate câmpurilor, indicatori de focalizare și mesaje
-de succes sau eroare.
+Interfața permite actualizarea dinamică a informațiilor, validarea datelor introduse și afișarea mesajelor de succes sau de eroare.
 
 ## Backend
 
-Backend-ul utilizează Node.js și Express.
-Acesta servește fișierele frontend și expune endpoint-uri REST.
+Backend-ul utilizează Node.js și Express. Acesta servește fișierele frontend și expune endpoint-uri REST.
 
 Responsabilitățile componentei sunt:
 
-- Autentificarea utilizatorilor.
+- Autentificarea și înregistrarea utilizatorilor.
 - Procesarea cererilor HTTP.
-- Validarea datelor.
+- Validarea datelor primite.
 - Gestionarea operațiilor asupra bazei de date.
 - Returnarea rezultatelor în format JSON.
-- Controlul accesului la resurse și administrarea grupurilor.
+
+Componenta backend este organizată în următoarele fișiere:
+
+- `server.js` – configurarea serverului și implementarea endpoint-urilor.
+- `db.js` – gestionarea conexiunii și a operațiilor asupra bazei de date.
+- `init-db.js` – inițializarea bazei de date cu date de test.
 
 ## Baza de date
 
-SQLite este utilizat pentru stocarea persistentă a datelor.
+SQLite este utilizat pentru stocarea persistentă a datelor, prin intermediul bibliotecii sql.js.
 
-Entitățile principale sunt utilizatorii, grupurile,
-membrii grupurilor, sarcinile, listele de cumpărături,
-produsele și cheltuielile.
+Entitățile principale sunt:
 
-Calendarul utilizează termenele-limită asociate sarcinilor,
-fără a necesita un tabel separat.
+- Utilizatori.
+- Grupuri.
+- Membrii grupurilor.
+- Sarcini.
+- Liste de cumpărături.
+- Produse.
+- Cheltuieli.
+
+Calendarul utilizează termenele-limită asociate sarcinilor, fără a necesita un tabel separat.
 
 ## Comunicarea dintre componente
 
-Frontend-ul utilizează Fetch API pentru transmiterea
-cererilor HTTP către backend.
+Frontend-ul utilizează Fetch API pentru transmiterea cererilor HTTP către backend.
 
-Backend-ul prelucrează cererea și execută operațiile
-corespunzătoare asupra bazei de date.
+Backend-ul prelucrează cererile și execută operațiile corespunzătoare asupra bazei de date.
 
-Răspunsurile primite sunt utilizate pentru actualizarea
-dinamică a interfeței, fără reîncărcarea întregii pagini.
+Rezultatele sunt returnate în format JSON și utilizate pentru actualizarea dinamică a interfeței, fără reîncărcarea întregii pagini.
 
 ## Flux complet de utilizare
 
-1. Utilizatorul se autentifică.
+1. Utilizatorul se autentifică în aplicație.
 2. Selectează un grup.
-3. Completează formularul pentru o sarcină.
-4. Frontend-ul transmite o cerere POST către /api/tasks.
+3. Completează formularul pentru adăugarea unei sarcini.
+4. Frontend-ul transmite o cerere POST către `/api/tasks`.
 5. Backend-ul validează și salvează sarcina în SQLite.
 6. Frontend-ul solicită lista actualizată a sarcinilor.
 7. Sarcina apare în listă și în calendar.
 8. Statisticile dashboard-ului sunt actualizate.
 
-## Administrare și CSV
+## Exportul datelor
 
-Interfața diferențiază administratorul grupului
-de membrii obișnuiți, pe baza creatorului grupului.
+Aplicația permite exportarea sarcinilor grupului în format CSV.
 
-Administratorul are acces la opțiunile de gestionare
-a membrilor, redenumire, ștergere și import/export CSV.
+Fișierul este generat în frontend și poate fi descărcat de utilizator.
 
-Exportul CSV este realizat în frontend.
-Importul transmite conținutul fișierului către backend.
+## Securitate și validare
 
-## Securitate și integrare
+Parolele utilizatorilor sunt stocate sub formă de hash, utilizând biblioteca bcryptjs.
 
-Datele sunt afișate utilizând textContent pentru
-reducerea riscului de injectare a codului HTML.
+Backend-ul utilizează interogări SQL parametrizate, iar formularele sunt prevăzute cu mecanisme de validare.
 
-Formularele utilizează validări HTML și JavaScript.
+Datele sunt afișate dinamic utilizând textContent pentru reducerea riscului de injectare a codului HTML.
 
-Backend-ul utilizează hashing pentru parole și
-interogări SQL parametrizate.
-
-Controlul accesului în frontend nu înlocuiește
-verificarea permisiunilor pe server.
-
-Contractul pentru completarea sesiunilor, administrării,
-editării sarcinilor și importului CSV este descris în
-[frontend-api-contract.md](frontend-api-contract.md).
+Controlul complet al accesului la resurse și gestionarea sesiunilor pe server reprezintă direcții de dezvoltare ulterioară.

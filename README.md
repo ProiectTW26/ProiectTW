@@ -1,35 +1,75 @@
-
 # TogetherPlan
 
 ## Descrierea proiectului
 
-TogetherPlan este o aplicație web destinată organizării activităților cotidiene în grup. Aceasta centralizează sarcinile, listele de cumpărături, termenele-limită și cheltuielile comune.
+TogetherPlan este o aplicație web destinată organizării activităților cotidiene în grup. Aplicația permite utilizatorilor să gestioneze sarcini, liste de cumpărături, termene-limită și cheltuieli comune într-un singur loc.
+
+## Problema abordată
+
+Organizarea activităților între colegi, studenți sau membrii unei familii poate fi dificilă atunci când informațiile sunt distribuite între mai multe aplicații. TogetherPlan facilitează comunicarea și organizarea responsabilităților comune.
+
+## Obiective
+
+- Centralizarea activităților grupului.
+- Distribuirea responsabilităților între membri.
+- Organizarea listelor comune de cumpărături.
+- Vizualizarea termenelor-limită într-un calendar.
+- Monitorizarea cheltuielilor comune.
 
 ## Echipa și responsabilitățile
 
-- Zaha Edward Bogdan – backend și API REST.
-- Câdu Daria Maria – proiectarea și gestionarea bazei de date.
-- Arinton Raluca-Ioana – frontend și interfața utilizatorului.
+- **Zaha Edward Bogdan** – dezvoltarea backend-ului și implementarea logicii aplicației.
+- **Câdu Daria Maria** – proiectarea și gestionarea bazei de date.
+- **Arinton Raluca-Ioana** – dezvoltarea frontend-ului și realizarea interfeței utilizatorului.
 
 ## Funcționalități
 
-- Înregistrarea și autentificarea utilizatorilor.
-- Crearea grupurilor și adăugarea membrilor.
-- Gestionarea și atribuirea sarcinilor.
-- Căutarea și filtrarea sarcinilor.
-- Dashboard cu statistici și progresul echipei.
-- Liste comune de cumpărături.
-- Calendar cu termenele-limită ale sarcinilor.
-- Înregistrarea și consultarea cheltuielilor comune.
-- Calcularea totalului cheltuielilor.
-- Interfață de administrare a grupurilor.
-- Exportul sarcinilor în format CSV.
-- Interfață pentru import CSV.
+### Autentificare
 
-Interfețele pentru editarea completă a sarcinilor,
-redenumirea și ștergerea grupurilor, eliminarea membrilor
-și importul CSV sunt implementate în frontend.
-Integrarea lor finală necesită completarea API-ului.
+- Crearea unui cont.
+- Autentificarea utilizatorilor.
+- Deconectarea din aplicație.
+
+### Dashboard
+
+- Afișarea statisticilor privind sarcinile.
+- Vizualizarea progresului grupului.
+- Afișarea membrilor grupului.
+
+### Gestionarea grupurilor
+
+- Crearea grupurilor.
+- Selectarea grupului activ.
+- Vizualizarea membrilor.
+- Adăugarea membrilor prin adresa de email.
+
+### Gestionarea sarcinilor
+
+- Adăugarea și ștergerea sarcinilor.
+- Atribuirea sarcinilor membrilor grupului.
+- Stabilirea termenelor-limită.
+- Finalizarea și redeschiderea sarcinilor.
+- Căutarea și filtrarea sarcinilor.
+- Exportarea sarcinilor în format CSV.
+
+### Liste de cumpărături
+
+- Crearea listelor comune de cumpărături.
+- Adăugarea, modificarea și ștergerea produselor.
+- Stabilirea cantităților.
+- Marcarea produselor drept cumpărate.
+
+### Calendar
+
+- Vizualizarea sarcinilor în funcție de termenul-limită.
+- Navigarea între lunile calendarului.
+
+### Cheltuieli
+
+- Înregistrarea cheltuielilor comune.
+- Selectarea membrului care a efectuat plata.
+- Consultarea cheltuielilor.
+- Calcularea valorii totale a cheltuielilor.
 
 ## Tehnologii utilizate
 
@@ -38,69 +78,94 @@ Integrarea lor finală necesită completarea API-ului.
 | Frontend | HTML5, CSS3, JavaScript |
 | Backend | Node.js, Express |
 | Bază de date | SQLite, sql.js |
-| Autentificare | bcryptjs |
-| Comunicare | REST API, Fetch API, JSON |
+| Comunicare frontend-backend | REST API, Fetch API |
+| Hashing parole | bcryptjs |
 | Versionare | Git, GitHub |
+
+## Arhitectura aplicației
+
+Aplicația este organizată în trei componente principale:
+
+- Frontend – interfața prin care utilizatorul interacționează cu aplicația.
+- Backend – gestionează cererile HTTP, validarea datelor și logica aplicației.
+- Baza de date – asigură stocarea persistentă a informațiilor.
+
+Comunicarea dintre frontend și backend se realizează prin intermediul unui API REST.
 
 ## Structura proiectului
 
-- `public/index.html` – structura interfeței.
-- `public/style.css` – design și adaptare responsive.
-- `public/app.js` – logica frontend și comunicarea cu API-ul.
-- `public/management.js` – editarea sarcinilor, administrarea, importul CSV și integrarea sesiunii.
-- `backend/server.js` – API REST și server web.
-- `backend/db.js` – accesul la baza de date.
-- `backend/init-db.js` – inițializarea datelor de probă.
-- `db/schema.sql` – schema bazei de date.
-- `docs/` – documentația proiectului.
+```
+TogetherPlan/
+├── backend/
+│   ├── server.js
+│   ├── db.js
+│   └── init-db.js
+├── db/
+│   ├── schema.sql
+│   └── togetherplan.db
+├── public/
+│   ├── index.html
+│   ├── style.css
+│   └── app.js
+├── docs/
+├── package.json
+└── README.md
+```
 
 ## Instalare și rulare
 
-Cerințe: Node.js 18 sau o versiune ulterioară și npm.
+### Cerințe
 
-1. Clonarea repository-ului:
+- Node.js 18 sau o versiune mai recentă
+- npm
 
-   git clone https://github.com/ProiectTW26/ProiectTW.git
+### Instalarea dependențelor
 
-2. Accesarea proiectului:
+```bash
+npm install
+```
 
-   cd ProiectTW
+### Inițializarea bazei de date cu date de test
 
-3. Instalarea dependențelor:
+```bash
+npm run init-db
+```
 
-   npm install
+Această comandă reinițializează baza de date și înlocuiește datele existente cu datele de test.
 
-4. Pentru o instalare nouă cu date demonstrative:
+### Pornirea aplicației
 
-   npm run init-db
+```bash
+npm start
+```
 
-   Atenție: această comandă reinițializează baza de date locală.
+Aplicația poate fi accesată la:
 
-5. Pornirea aplicației:
+http://localhost:3000
 
-   npm start
+## Conturi de test
 
-Aplicația este disponibilă la http://localhost:3000.
+| Email | Parolă |
+|---|---|
+| alex@example.com | parola123 |
+| maria@example.com | parola123 |
+| ion@example.com | parola123 |
+| elena@example.com | parola123 |
 
-Pe Windows PowerShell, dacă executarea npm.ps1 este blocată,
-se pot utiliza comenzile npm.cmd install și npm.cmd start.
-
-## Securitate
-
-Aplicația utilizează hashing pentru parole, interogări SQL
-parametrizate, validarea formularelor și afișarea datelor
-prin textContent în frontend.
-
-Verificarea obligatorie a sesiunilor și a permisiunilor
-pe server trebuie finalizată înainte de predarea proiectului.
+Grupul demonstrativ este „Apartament 12”.
 
 ## Documentație
 
-- [Arhitectura aplicației](docs/architecture.md)
-- [Modelul de date](docs/data-model.md)
-- [Testarea aplicației](docs/testing.md)
-- [Contractul de integrare API](docs/frontend-api-contract.md)
 - [Cerințele aplicației](docs/requirements.md)
 - [Scenarii de utilizare](docs/use-cases.md)
+- [Arhitectura aplicației](docs/architecture.md)
+- [Modelul de date](docs/data-model.md)
 - [Planul de implementare](docs/implementation-plan.md)
-- [Wireframe-uri](docs/wireframes/)
+- [Testarea aplicației](docs/testing.md)
+
+## Limitări și dezvoltări viitoare
+
+- Implementarea unui mecanism complet de gestionare a sesiunilor și a autorizării pe server.
+- Extinderea operațiilor de administrare a grupurilor și de editare a sarcinilor.
+- Importarea sarcinilor din fișiere CSV.
+- Extinderea testării integrate a aplicației.
