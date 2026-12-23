@@ -2,6 +2,8 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
+  <script src="management.js" defer></script>
+  <script src="app.js" defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TogetherPlan</title>
@@ -130,9 +132,29 @@
               <button class="primary">Adaugă membrul</button>
             </form>
 
-            <button type="button" class="secondary" id="exportTasks">
-              Exportă sarcinile CSV
-            </button>
+            <form id="renameGroupForm">
+    <label for="renameGroupName">Nume nou pentru grup</label>
+    <input id="renameGroupName" maxlength="100" required>
+    <button class="primary">Redenumește grupul</button>
+</form>
+
+            <h3>Import și export sarcini</h3>
+
+            <form id="csvForm">
+                <label for="csvFile">Fișier CSV</label>
+                <input id="csvFile" type="file" accept=".csv,text/csv" required>
+                <button class="primary">Importă CSV</button>
+            </form>
+
+            <div class="actions">
+                <button type="button" class="secondary" id="exportTasks">
+                    Exportă sarcinile CSV
+                </button>
+
+                <button type="button" class="danger" id="deleteGroup">
+                    Șterge grupul
+                </button>
+            </div>
           </div>
         </article>
       </section>
@@ -140,7 +162,7 @@
       <section id="tasks" class="page group-content" hidden>
         <div class="workspace">
           <article class="panel">
-            <h2>Adaugă o sarcină</h2>
+            <h2 id="taskFormTitle">Adaugă o sarcină</h2>
 
             <form id="taskForm">
               <label for="title">Denumire</label>
@@ -155,7 +177,13 @@
               <label for="dueDate">Termen-limită</label>
               <input id="dueDate" type="date" required>
 
-              <button class="primary">Adaugă sarcina</button>
+             <button id="taskSubmit" class="primary">
+                Adaugă sarcina
+             </button>
+
+<button id="cancelTaskEdit" type="button" class="secondary" hidden>
+    Anulează editarea
+</button>
             </form>
           </article>
 

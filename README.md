@@ -1,157 +1,106 @@
+
 # TogetherPlan
 
 ## Descrierea proiectului
 
-TogetherPlan este o aplicație web destinată organizării activităților cotidiene în grup. Aplicația permite utilizatorilor să gestioneze sarcini, liste de cumpărături, evenimente și cheltuieli comune într-un singur loc.
-
-## Problema abordată
-
-Organizarea activităților între colegi, studenți sau membrii unei familii poate fi dificilă atunci când informațiile sunt împărțite între mesaje, agende și aplicații diferite. Pot apărea sarcini uitate, neînțelegeri privind responsabilitățile și dificultăți în urmărirea cheltuielilor.
-
-## Scop și obiective
-
-Scopul proiectului este dezvoltarea unei aplicații web care simplifică organizarea și colaborarea în grup.
-
-Obiective:
-- Centralizarea sarcinilor și activităților într-o singură aplicație.
-- Distribuirea responsabilităților între membrii unui grup.
-- Organizarea listelor comune de cumpărături.
-- Vizualizarea termenelor-limită într-un calendar.
-- Urmărirea cheltuielilor comune.
-
-## Utilizatori vizați
-
-- Studenți care locuiesc sau lucrează împreună.
-- Colegi de apartament.
-- Familii și grupuri mici.
+TogetherPlan este o aplicație web destinată organizării activităților cotidiene în grup. Aceasta centralizează sarcinile, listele de cumpărături, termenele-limită și cheltuielile comune.
 
 ## Echipa și responsabilitățile
 
-- **Zaha Edward Bogdan** – dezvoltarea backend-ului și implementarea logicii aplicației.
-- **Câdu Daria Maria** – proiectarea și gestionarea bazei de date.
-- **Arinton Raluca-Ioana** – dezvoltarea frontend-ului și realizarea interfeței utilizatorului.
+- Zaha Edward Bogdan – backend și API REST.
+- Câdu Daria Maria – proiectarea și gestionarea bazei de date.
+- Arinton Raluca-Ioana – frontend și interfața utilizatorului.
 
-## Funcționalități implementate (prototip)
+## Funcționalități
 
-### Frontend
-- Dashboard pentru monitorizarea activităților grupului.
-- Adăugarea și consultarea sarcinilor.
-- Atribuirea sarcinilor membrilor echipei.
-- Stabilirea termenelor-limită.
-- Finalizarea și redeschiderea sarcinilor.
-- Filtrarea sarcinilor în funcție de status.
-- Căutarea sarcinilor după denumire sau responsabil.
-- Afișarea statisticilor și a progresului echipei.
-- Validarea datelor introduse în formular.
-- Interfață responsive.
+- Înregistrarea și autentificarea utilizatorilor.
+- Crearea grupurilor și adăugarea membrilor.
+- Gestionarea și atribuirea sarcinilor.
+- Căutarea și filtrarea sarcinilor.
+- Dashboard cu statistici și progresul echipei.
+- Liste comune de cumpărături.
+- Calendar cu termenele-limită ale sarcinilor.
+- Înregistrarea și consultarea cheltuielilor comune.
+- Calcularea totalului cheltuielilor.
+- Interfață de administrare a grupurilor.
+- Exportul sarcinilor în format CSV.
+- Interfață pentru import CSV.
 
-### Backend și persistență
-- API REST (Express) pentru sarcini, grupuri, liste de cumpărături, cheltuieli și autentificare.
-- Validarea datelor de intrare și răspunsuri de eroare consistente (JSON `{ "message": "..." }`).
-- Bază de date SQLite (prin **sql.js** – SQLite compilat în WebAssembly, fără dependențe native).
-- Fișier persistent: `db/togetherplan.db`.
-- Date de probă (grup „Apartament 12”, 4 utilizatori, sarcini, listă de cumpărături, cheltuieli).
-- Flux end-to-end: formular → `POST /api/tasks` → SQLite → `GET /api/tasks` → interfață.
+Interfețele pentru editarea completă a sarcinilor,
+redenumirea și ștergerea grupurilor, eliminarea membrilor
+și importul CSV sunt implementate în frontend.
+Integrarea lor finală necesită completarea API-ului.
 
-## Tehnologii
+## Tehnologii utilizate
 
-| Strat        | Tehnologie                          |
-|--------------|-------------------------------------|
-| Frontend     | HTML5, CSS3, JavaScript (Fetch API) |
-| Backend      | Node.js, Express                    |
-| Persistență  | SQLite (sql.js)                     |
-| Auth (prototip) | bcryptjs (hash parole)           |
-| Versionare   | Git / GitHub                        |
+| Componentă | Tehnologii |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Node.js, Express |
+| Bază de date | SQLite, sql.js |
+| Autentificare | bcryptjs |
+| Comunicare | REST API, Fetch API, JSON |
+| Versionare | Git, GitHub |
 
 ## Structura proiectului
 
-```
-TogetherPlan/
-├── package.json
-├── README.md
-├── backend/
-│   ├── server.js      # API REST + servire statică
-│   ├── db.js          # wrapper sql.js + salvare pe disc
-│   └── init-db.js     # creare schema + date de probă
-├── db/
-│   ├── schema.sql     # definiția tabelelor
-│   └── togetherplan.db  # generat la init-db / la prima rulare
-├── public/
-│   ├── index.html
-│   ├── style.css
-│   └── app.js         # DEMO_MODE = false → API real
-└── docs/
-    ├── architecture.md
-    ├── data-model.md
-    ├── testing.md
-    ├── requirements.md
-    ├── use-cases.md
-    ├── implementation-plan.md
-    └── wireframes/
-```
+- `public/index.html` – structura interfeței.
+- `public/style.css` – design și adaptare responsive.
+- `public/app.js` – logica frontend și comunicarea cu API-ul.
+- `public/management.js` – editarea sarcinilor, administrarea, importul CSV și integrarea sesiunii.
+- `backend/server.js` – API REST și server web.
+- `backend/db.js` – accesul la baza de date.
+- `backend/init-db.js` – inițializarea datelor de probă.
+- `db/schema.sql` – schema bazei de date.
+- `docs/` – documentația proiectului.
 
 ## Instalare și rulare
 
-### Cerințe
-- Node.js ≥ 18
-- npm
+Cerințe: Node.js 18 sau o versiune ulterioară și npm.
 
-### Pași
+1. Clonarea repository-ului:
 
-```bash
-# 1. Instalare dependențe
-npm install
+   git clone https://github.com/ProiectTW26/ProiectTW.git
 
-# 2. Inițializare bază de date (schema + date de probă)
-npm run init-db
+2. Accesarea proiectului:
 
-# 3. Pornire server (API + frontend)
-npm start
-```
+   cd ProiectTW
 
-Aplicația este disponibilă la: **http://localhost:3000**
+3. Instalarea dependențelor:
 
-API health: http://localhost:3000/api/health
+   npm install
 
-### Conturi de test (după `npm run init-db`)
+4. Pentru o instalare nouă cu date demonstrative:
 
-| Email              | Parolă    |
-|--------------------|-----------|
-| alex@example.com   | parola123 |
-| maria@example.com  | parola123 |
-| ion@example.com    | parola123 |
-| elena@example.com  | parola123 |
+   npm run init-db
 
-Grup de probă: **Apartament 12** (id = 1), folosit de frontend (`GROUP_ID = 1`).
+   Atenție: această comandă reinițializează baza de date locală.
 
-### Modul demonstrativ (fără backend)
+5. Pornirea aplicației:
 
-În `public/app.js` setează `DEMO_MODE = true` și servește doar frontend-ul:
+   npm start
 
-```bash
-python -m http.server 5500 --directory public
-```
+Aplicația este disponibilă la http://localhost:3000.
 
-## Endpoint-uri principale (folosite de frontend)
+Pe Windows PowerShell, dacă executarea npm.ps1 este blocată,
+se pot utiliza comenzile npm.cmd install și npm.cmd start.
 
-| Metodă | Endpoint                    | Descriere                          |
-|--------|-----------------------------|------------------------------------|
-| GET    | /api/tasks?groupId=1        | Lista sarcinilor grupului          |
-| POST   | /api/tasks                  | Creare sarcină                     |
-| PATCH  | /api/tasks/:id              | Actualizare status (`pending`/`done`) |
+## Securitate
 
-Alte endpoint-uri disponibile: autentificare, grupuri, liste de cumpărături, cheltuieli, calendar. Detalii în [docs/data-model.md](docs/data-model.md).
+Aplicația utilizează hashing pentru parole, interogări SQL
+parametrizate, validarea formularelor și afișarea datelor
+prin textContent în frontend.
+
+Verificarea obligatorie a sesiunilor și a permisiunilor
+pe server trebuie finalizată înainte de predarea proiectului.
 
 ## Documentație
 
-- [Cerințe](docs/requirements.md)
+- [Arhitectura aplicației](docs/architecture.md)
+- [Modelul de date](docs/data-model.md)
+- [Testarea aplicației](docs/testing.md)
+- [Contractul de integrare API](docs/frontend-api-contract.md)
+- [Cerințele aplicației](docs/requirements.md)
 - [Scenarii de utilizare](docs/use-cases.md)
+- [Planul de implementare](docs/implementation-plan.md)
 - [Wireframe-uri](docs/wireframes/)
-- [Arhitectură](docs/architecture.md)
-- [Model de date și API](docs/data-model.md)
-- [Plan de implementare](docs/implementation-plan.md)
-- [Testare](docs/testing.md)
-
-## Stadiul proiectului
-
-Etapa 3 – Prototip funcțional cu flux end-to-end (frontend ↔ backend ↔ SQLite) pentru gestionarea sarcinilor.

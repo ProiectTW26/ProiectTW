@@ -1,63 +1,77 @@
-## Testarea componentei frontend
 
-### Mediul de testare
+# Testarea aplicației TogetherPlan
 
-- Sistem de operare: Windows 11
-- Browser: Google Chrome
-- Mediu de dezvoltare: Visual Studio Code
-- Server local: Python HTTP Server
-- Adresa aplicației: http://localhost:5500
+## Mediul de testare
 
-### Obiectivul testării
+- Sistem de operare: Windows 11.
+- Browser: Google Chrome.
+- Mediu de dezvoltare: Visual Studio Code.
+- Server: Node.js și Express.
+- Bază de date: SQLite.
+- Adresa aplicației: http://localhost:3000.
+- Data testării frontend: 23 decembrie 2026.
 
-Testarea urmărește verificarea funcționalităților
-interfeței, a validării datelor, a actualizării
-dinamice a informațiilor și a păstrării datelor
-în modul demonstrativ.
+## Scenarii de testare
 
-### Scenarii de testare
+| ID | Scenariu | Rezultat așteptat | Rezultat |
+|---|---|---|---|
+| T01 | Înregistrarea unui utilizator | Contul este creat | Reușit |
+| T02 | Autentificarea | Dashboard-ul este afișat | Reușit |
+| T03 | Adăugarea unei sarcini | Sarcina apare în listă | Reușit |
+| T04 | Finalizarea unei sarcini | Statusul este actualizat | Reușit |
+| T05 | Actualizarea dashboard-ului | Statisticile se modifică | Reușit |
+| T06 | Consultarea calendarului | Sarcina apare la data asociată | Reușit |
+| T07 | Adăugarea unui produs | Produsul apare în listă | Reușit |
+| T08 | Editarea unui produs | Datele sunt actualizate | Reușit |
+| T09 | Marcarea produsului cumpărat | Statusul se modifică | Reușit |
+| T10 | Ștergerea unui produs | Produsul dispare din listă | Reușit |
+| T11 | Adăugarea unei cheltuieli | Totalul este actualizat | Reușit |
+| T12 | Exportul CSV | Fișierul este descărcat | Reușit |
+| T13 | Deschiderea formularului de editare a sarcinii | Câmpurile sunt completate automat | Reușit |
+| T14 | Anularea editării | Formularul revine la modul de adăugare | Reușit |
+| T15 | Accesarea grupului ca administrator | Opțiunile de administrare sunt afișate | Reușit |
+| T16 | Accesarea grupului ca membru obișnuit | Opțiunile de administrare sunt ascunse | Reușit la nivel de interfață |
+| T17 | Deconectarea | Este afișat formularul de autentificare | Reușit la nivel de interfață |
 
-| ID | Scenariu | Date de probă | Rezultat așteptat | Rezultat |
-|---|---|---|---|---|
-| T01 | Accesarea aplicației | localhost:5500 | Interfața este afișată corect | Reușit |
-| T02 | Adăugarea unei sarcini | Denumire, responsabil, termen | Sarcina este adăugată | Reușit |
-| T03 | Consultarea sarcinilor | Sarcină adăugată | Sarcina apare în listă | Reușit |
-| T04 | Modificarea statusului | Sarcină în așteptare | Sarcina devine finalizată | Reușit |
-| T05 | Actualizarea statisticilor | Finalizarea unei sarcini | Statisticile și progresul sunt actualizate | Reușit |
-| T06 | Filtrarea și căutarea | Status sau text de căutare | Sunt afișate sarcinile corespunzătoare | Reușit |
-| T07 | Reîncărcarea paginii | Refresh | Datele sunt păstrate | Reușit |
-| T08 | Validarea denumirii | Denumire cu mai puțin de 3 caractere | Este afișat un mesaj de eroare | Reușit |
+## Date de probă
 
-### Rezultatele testării
+Testarea utilizează grupul demonstrativ Apartament 12,
+cu utilizatori, sarcini, produse și cheltuieli de probă.
 
-Au fost executate 8 scenarii de testare pentru
-componenta frontend, toate fiind finalizate
-cu succes.
+Pentru verificarea diferențelor dintre roluri au fost
+utilizate conturile demonstrative ale administratorului
+și ale unui membru obișnuit.
 
-Interfața permite adăugarea, consultarea și
-modificarea statusului sarcinilor, precum și
-filtrarea și căutarea acestora.
+## Tratarea erorilor
 
-Statisticile și progresul echipei sunt actualizate
-dinamic în funcție de operațiile efectuate.
+Interfața verifică existența câmpurilor obligatorii,
+lungimea denumirilor și tipul datelor introduse.
 
-Validarea formularului împiedică introducerea
-denumirilor invalide.
+În cazul unui răspuns HTTP de eroare, mesajul este
+afișat utilizatorului.
 
-### Erori identificate și rezolvate
+Fișierele selectate pentru import trebuie să aibă
+extensia CSV și să respecte limita de dimensiune.
 
-În timpul configurării inițiale a serverului local
-a fost întâlnită eroarea HTTP 404, determinată de
-amplasarea incorectă a directorului public.
+## Teste rămase pentru integrarea finală
 
-Problema a fost rezolvată prin reorganizarea
-fișierelor în structura corespunzătoare a proiectului.
+- Salvarea modificărilor complete ale unei sarcini.
+- Ștergerea sarcinilor și verificarea persistenței.
+- Redenumirea și ștergerea grupurilor.
+- Eliminarea membrilor.
+- Importul CSV și validarea fișierelor invalide.
+- Restaurarea sesiunii după reîncărcarea paginii.
+- Verificarea permisiunilor la nivelul API-ului.
+- Verificarea accesului neautorizat la grupuri străine.
+- Retestarea căutării, filtrării și afișării responsive.
 
-### Limitările testării
+## Limitări cunoscute
 
-Scenariile prezentate verifică funcționalitățile
-componentei frontend în modul demonstrativ,
-utilizând localStorage.
+Operațiile prezentate ca teste rămase necesită
+finalizarea sau verificarea endpoint-urilor backend.
 
-Rezultatele nu reprezintă testarea integrată
-a serverului backend și a bazei de date SQLite.
+Ascunderea controalelor de administrare a fost verificată
+în frontend, dar nu demonstrează securizarea API-ului.
+
+Testele trebuie completate după integrarea
+versiunii finale a backend-ului.

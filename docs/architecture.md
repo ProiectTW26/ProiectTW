@@ -1,184 +1,115 @@
+
 # Arhitectura aplicației TogetherPlan
 
-## 1. Descriere generală
+## Arhitectură generală
 
-TogetherPlan va utiliza o arhitectură de tip client-server, organizată în trei componente principale: frontend, backend și bază de date.
+TogetherPlan utilizează o arhitectură client-server,
+organizată în trei componente principale:
 
-Această structură permite separarea interfeței utilizatorului de logica aplicației și de stocarea datelor.
+- Frontend – interfața utilizatorului.
+- Backend – logica aplicației și API-ul REST.
+- Bază de date – persistența informațiilor.
 
-## 2. Diagrama arhitecturii
+## Diagrama arhitecturii
 
 ```mermaid
 flowchart TD
-    A["Frontend<br/>HTML, CSS, JavaScript"]
-    B["Backend<br/>Node.js + Express"]
-    C[("Baza de date<br/>SQLite")]
+    A["Frontend - HTML, CSS, JavaScript"]
+    B["Backend - Node.js, Express"]
+    C[("SQLite")]
 
-    A <-->|HTTP / JSON| B
+    A <-->|HTTP și JSON| B
     B <-->|SQL| C
 ```
 
-## 3. Componentele aplicației
+## Frontend
 
-### 3.1 Frontend
+Componenta frontend este organizată în directorul `public`.
 
-Frontend-ul reprezintă partea vizibilă a aplicației, cu care interacționează utilizatorul.
+- `index.html` definește ecranele și formularele aplicației.
+- `style.css` asigură designul responsive.
+- `app.js` gestionează autentificarea, navigarea,
+  dashboard-ul, sarcinile, grupurile, cumpărăturile,
+  calendarul, cheltuielile și comunicarea cu backend-ul.
+- `management.js` gestionează formularul de editare
+  a sarcinilor, administrarea grupurilor, importul CSV
+  și integrarea autentificării bazate pe sesiune.
 
-Tehnologii propuse:
-- HTML pentru structura paginilor.
-- CSS pentru aspectul vizual.
-- JavaScript pentru interactivitate.
+Interfața utilizează elemente HTML semantice, etichete
+asociate câmpurilor, indicatori de focalizare și mesaje
+de succes sau eroare.
 
-Ecranele principale sunt:
-- Autentificare și înregistrare.
-- Pagina principală.
-- Grupuri.
-- Sarcini.
-- Liste de cumpărături.
-- Calendar.
-- Cheltuieli.
+## Backend
 
-### 3.2 Backend
+Backend-ul utilizează Node.js și Express.
+Acesta servește fișierele frontend și expune endpoint-uri REST.
 
-Backend-ul va fi realizat folosind Node.js și Express.
+Responsabilitățile componentei sunt:
 
-Responsabilități:
-- Preluarea cererilor de la frontend.
-- Înregistrarea și autentificarea utilizatorilor.
-- Verificarea drepturilor de acces.
-- Gestionarea grupurilor și sarcinilor.
-- Gestionarea listelor colaborative.
+- Autentificarea utilizatorilor.
+- Procesarea cererilor HTTP.
 - Validarea datelor.
-- Comunicarea cu baza de date.
+- Gestionarea operațiilor asupra bazei de date.
+- Returnarea rezultatelor în format JSON.
+- Controlul accesului la resurse și administrarea grupurilor.
 
-Backend-ul va expune un API REST, prin care frontend-ul va trimite cereri HTTP și va primi răspunsuri JSON.
+## Baza de date
 
-### 3.3 Baza de date
+SQLite este utilizat pentru stocarea persistentă a datelor.
 
-Pentru stocarea datelor propunem SQLite.
+Entitățile principale sunt utilizatorii, grupurile,
+membrii grupurilor, sarcinile, listele de cumpărături,
+produsele și cheltuielile.
 
-Baza de date va păstra informații despre:
-- Utilizatori.
-- Grupuri și membrii acestora.
-- Sarcini.
-- Liste de cumpărături și produse.
-- Cheltuieli comune.
+Calendarul utilizează termenele-limită asociate sarcinilor,
+fără a necesita un tabel separat.
 
-SQLite a fost ales deoarece este simplu de configurat și potrivit pentru un prototip destinat grupurilor mici.
+## Comunicarea dintre componente
 
-## 4. Comunicarea dintre componente
+Frontend-ul utilizează Fetch API pentru transmiterea
+cererilor HTTP către backend.
 
-1. Utilizatorul efectuează o acțiune în interfața web.
-2. Frontend-ul trimite o cerere HTTP către backend.
-3. Backend-ul verifică autentificarea, permisiunile și datele primite.
-4. Backend-ul execută operația necesară asupra bazei de date.
-5. Baza de date returnează rezultatul.
-6. Backend-ul trimite un răspuns JSON către frontend.
-7. Frontend-ul actualizează informațiile afișate utilizatorului.
+Backend-ul prelucrează cererea și execută operațiile
+corespunzătoare asupra bazei de date.
 
-## 5. Exemplu de comunicare – Crearea unei sarcini
+Răspunsurile primite sunt utilizate pentru actualizarea
+dinamică a interfeței, fără reîncărcarea întregii pagini.
 
-1. Utilizatorul completează formularul pentru o sarcină.
-2. Frontend-ul trimite o cerere POST către /api/tasks.
-3. Backend-ul verifică datele și apartenența utilizatorului la grup.
-4. Sarcina este salvată în baza de date.
-5. Backend-ul returnează confirmarea și datele sarcinii.
-6. Frontend-ul afișează noua sarcină.
+## Flux complet de utilizare
 
-## 6. Securitate
+1. Utilizatorul se autentifică.
+2. Selectează un grup.
+3. Completează formularul pentru o sarcină.
+4. Frontend-ul transmite o cerere POST către /api/tasks.
+5. Backend-ul validează și salvează sarcina în SQLite.
+6. Frontend-ul solicită lista actualizată a sarcinilor.
+7. Sarcina apare în listă și în calendar.
+8. Statisticile dashboard-ului sunt actualizate.
 
-Aplicația va utiliza următoarele măsuri:
-- Parolele vor fi stocate sub formă de hash securizat.
-- Operațiile asupra datelor private vor necesita autentificare.
-- Backend-ul va verifica apartenența utilizatorului la grup.
-- Datele introduse vor fi validate.
-- Interogările SQL vor utiliza parametri pentru prevenirea injecțiilor SQL.
-- Comunicarea va utiliza HTTPS în cazul publicării online.
+## Administrare și CSV
 
-## 7. Servicii externe
+Interfața diferențiază administratorul grupului
+de membrii obișnuiți, pe baza creatorului grupului.
 
-În prima versiune nu sunt necesare servicii externe.
+Administratorul are acces la opțiunile de gestionare
+a membrilor, redenumire, ștergere și import/export CSV.
 
-Calendarul va afișa datele sarcinilor din baza de date proprie, fără integrare cu Google Calendar sau alte servicii.
+Exportul CSV este realizat în frontend.
+Importul transmite conținutul fișierului către backend.
 
-## 8. Limitări și dezvoltări viitoare
+## Securitate și integrare
 
-Arhitectura este proiectată pentru un prototip destinat grupurilor mici.
+Datele sunt afișate utilizând textContent pentru
+reducerea riscului de injectare a codului HTML.
 
-Funcționalitățile secundare, precum calendarul și cheltuielile, pot fi implementate după finalizarea funcționalităților obligatorii.
+Formularele utilizează validări HTML și JavaScript.
 
-În viitor, aplicația ar putea include notificări, integrarea cu servicii externe și o bază de date adaptată unui număr mai mare de utilizatori.
+Backend-ul utilizează hashing pentru parole și
+interogări SQL parametrizate.
 
-## Componenta frontend
+Controlul accesului în frontend nu înlocuiește
+verificarea permisiunilor pe server.
 
-Componenta frontend a aplicației TogetherPlan este dezvoltată utilizând HTML5, CSS3 și JavaScript.
-
-Interfața oferă utilizatorilor un spațiu centralizat pentru organizarea și gestionarea activităților desfășurate în cadrul unui grup.
-
-### Structura componentei
-
-Componenta frontend este organizată în directorul `public`, care conține următoarele fișiere:
-
-- `index.html` – definește structura paginii, meniul de navigare, dashboard-ul formularul pentru adăugarea sarcinilor și lista activităților.
-- `style.css` – definește aspectul vizual al aplicației, organizarea elementelor și adaptarea interfeței la diferite dimensiuni ale ecranului.
-- `app.js` – gestionează logica interfeței, evenimentele utilizatorului, validarea datelor, actualizarea statisticilor și comunicarea cu API-ul.
-
-### Funcționalități
-
-- Adăugarea sarcinilor în cadrul unui grup.
-- Consultarea sarcinilor existente.
-- Selectarea membrului responsabil.
-- Stabilirea termenului-limită.
-- Modificarea statusului unei sarcini.
-- Redeschiderea sarcinilor finalizate.
-- Filtrarea sarcinilor în funcție de status.
-- Căutarea după denumire sau responsabil.
-- Calcularea statisticilor și a progresului echipei.
-- Validarea datelor introduse în formular.
-- Afișarea mesajelor de succes și de eroare.
-
-### Comunicarea dintre frontend și backend
-
-Comunicarea este realizată prin intermediul Fetch API, utilizând cereri HTTP și date în format JSON.
-
-Interfața utilizează următoarele endpoint-uri:
-
-| Metodă | Endpoint | Descriere |
-|---|---|---|
-| GET | /api/tasks?groupId=1 | Consultarea sarcinilor grupului |
-| POST | /api/tasks | Adăugarea unei sarcini |
-| PATCH | /api/tasks/:id | Modificarea statusului unei sarcini |
-
-Datele utilizate pentru reprezentarea unei sarcini sunt:
-
-- id – identificatorul unic;
-- groupId – identificatorul grupului;
-- title – denumirea sarcinii;
-- assignedTo – membrul responsabil;
-- dueDate – termenul-limită;
-- status – starea sarcinii.
-
-Statusul unei sarcini poate avea valorile `pending` sau `done`.
-
-### Fluxul de utilizare
-
-Utilizatorul completează formularul de adăugare a unei sarcini. Datele sunt validate la nivelul interfeței și transmise printr-o cerere HTTP POST.
-
-Lista sarcinilor este obținută printr-o cerere GET, iar modificarea statusului este transmisă printr-o cerere PATCH.
-
-Interfața actualizează lista activităților,
-statisticile și progresul echipei.
-
-### Validarea datelor și tratarea erorilor
-
-Formularul verifică completarea câmpurilor obligatorii și lungimea denumirii sarcinii, care trebuie să fie cuprinsă între 3 și 100 de caractere.
-
-În cazul unor date invalide sau al unei erori de comunicare cu serverul, interfața afișează un mesaj corespunzător utilizatorului.
-
-### Modul demonstrativ
-
-Aplicația dispune de un mod demonstrativ care utilizează localStorage pentru testarea independentă a componentei frontend.
-
-Acest mod permite verificarea funcționalităților interfeței fără conectarea la server.
-
-Activarea și dezactivarea modului demonstrativ se realizează prin constanta DEMO_MODE din app.js.
+Contractul pentru completarea sesiunilor, administrării,
+editării sarcinilor și importului CSV este descris în
+[frontend-api-contract.md](frontend-api-contract.md).

@@ -21,12 +21,16 @@ const titles = {
 };
 
 async function api(url, method = "GET", data) {
-    const options = { method };
+    const options = {
+        method,
+        credentials: "same-origin"
+    };
 
     if (data !== undefined) {
         options.headers = {
             "Content-Type": "application/json"
         };
+
         options.body = JSON.stringify(data);
     }
 
@@ -39,9 +43,13 @@ async function api(url, method = "GET", data) {
     const result = await response.json().catch(() => null);
 
     if (!response.ok) {
-        throw new Error(
+        const error = new Error(
             result?.message || "Eroare HTTP " + response.status
         );
+
+        error.status = response.status;
+
+        throw error;
     }
 
     return result;
@@ -178,17 +186,12 @@ form("authForm", async () => {
 
     user = await api("/api/auth/login", "POST", data);
 
-    sessionStorage.setItem(
-        "togetherplan_user",
-        JSON.stringify(user)
-    );
-
     $("authForm").reset();
 
     await openApp();
 });
 
-$("logout").onclick = showAuth;
+$("logout").onclick = logoutUser;
 
 async function openApp() {
     $("auth").hidden = true;
@@ -285,6 +288,7 @@ $("groupSelect").onchange = async () => {
 };
 
 async function refreshGroup() {
+    resetTaskEditor();
     updateGroupVisibility();
 
     tasks = [];
@@ -343,6 +347,7 @@ async function refreshGroup() {
     );
 
     $("paidBy").value = user.id;
+    renderGroupAdmin();
 
     await Promise.all([
         loadTasks(),
@@ -476,6 +481,8 @@ function renderTasks() {
                 }
             ),
 
+            button("Editează", async () => editTask(t)),
+
             button("Șterge", async () => {
                 if (!confirm("Ștergi această sarcină?")) {
                     return;
@@ -503,25 +510,7 @@ function renderTasks() {
 $("searchInput").oninput = renderTasks;
 $("taskFilter").onchange = renderTasks;
 
-form("taskForm", async () => {
-    await api("/api/tasks", "POST", {
-        groupId: requireGroup(),
-        title: $("title").value.trim(),
-        description: $("description").value.trim(),
-        assignedTo: $("assignedTo").value,
-        dueDate: $("dueDate").value,
-        status: "pending"
-    });
-
-    $("taskForm").reset();
-
-    await Promise.all([
-        loadTasks(),
-        loadCalendar()
-    ]);
-
-    message("Sarcină adăugată.");
-});
+form("taskForm", saveTask);
 
 $("exportTasks").onclick = () => {
     const escapeCSV = value => {
@@ -911,13 +900,5 @@ form("expenseForm", async () => {
     message("Cheltuială adăugată.");
 });
 
-try {
-    const saved = sessionStorage.getItem("togetherplan_user");
-
-    if (saved) {
-        user = JSON.parse(saved);
-        openApp();
-    }
-} catch {
-    showAuth();
-}
+setupManagement();
+restoreSession();

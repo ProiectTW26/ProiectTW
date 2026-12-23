@@ -454,3 +454,9 @@ progress {
         padding: 22px;
     }
 }
+
+.member-action {
+    margin: 4px 0 4px 12px;
+    padding: 5px 10px;
+    font-size: 12px;
+}
