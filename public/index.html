@@ -1,141 +1,260 @@
+
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TogetherPlan</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="app.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TogetherPlan</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
+  <section id="auth" class="auth">
+    <article class="panel auth-card">
+      <h1 class="brand">Together<span>Plan</span></h1>
+      <p class="muted">Organizare în echipă</p>
+      <h2 id="authTitle">Autentificare</h2>
+
+      <form id="authForm">
+        <div id="nameField" hidden>
+          <label for="authName">Nume</label>
+          <input id="authName" maxlength="100" autocomplete="name">
+        </div>
+
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" required autocomplete="email">
+
+        <label for="authPassword">Parolă</label>
+        <input id="authPassword" type="password" minlength="6" required autocomplete="current-password">
+
+        <button id="authSubmit" class="primary">Intră în cont</button>
+      </form>
+
+      <button id="authToggle" class="secondary" type="button">Creează un cont</button>
+      <p id="authMessage" role="status"></p>
+    </article>
+  </section>
+
+  <div id="application" hidden>
     <aside class="sidebar">
-        <div class="logo">Together<span>Plan</span></div>
-        <p class="subtitle">Organizare în echipă</p>
+      <div class="logo">Together<span>Plan</span></div>
+      <p class="subtitle">Organizare în echipă</p>
 
-        <div class="menu-title">SPAȚIU DE LUCRU</div>
+      <nav aria-label="Meniu principal">
+        <button data-page="dashboard" class="active">Dashboard</button>
+        <button data-page="groups">Grupurile mele</button>
+        <button data-page="tasks">Sarcini</button>
+        <button data-page="shopping">Cumpărături</button>
+        <button data-page="calendar">Calendar</button>
+        <button data-page="expenses">Cheltuieli</button>
+      </nav>
 
-        <nav>
-            <a href="#dashboard" class="active">▦ Dashboard</a>
-            <a href="#tasks">✓ Sarcinile grupului</a>
-            <a href="#add-task">＋ Adaugă sarcină</a>
-        </nav>
-
-        <div class="team">
-            <h4>Echipa mea</h4>
-            <p>Raluca</p>
-            <p>Edward</p>
-            <p>Daria</p>
-        </div>
-
-        <div class="sidebar-footer">
-            TogetherPlan © 2026
-        </div>
+      <div class="account">
+        <strong id="userName"></strong>
+        <button id="logout" class="secondary" type="button">Deconectare</button>
+      </div>
     </aside>
 
     <main>
-        <header id="dashboard">
-            <div>
-                <h1>Dashboard</h1>
-                <p class="muted">
-                    Planificăm mai ușor, împreună.
-                </p>
-            </div>
-
-            <span id="connectionStatus" class="connection">
-                Se conectează...
-            </span>
-        </header>
-
-        <section class="welcome">
-            <h2>Bine ai venit în TogetherPlan!</h2>
-            <p>Organizează activitățile, distribuie responsabilitățile și urmărește progresul echipei.</p>
-        </section>
-
-        <section class="stats">
-            <article class="stat">
-                <span>Total sarcini</span>
-                <h2 id="totalCount">0</h2>
-                <small>Toate activitățile</small>
-            </article>
-
-            <article class="stat orange">
-                <span>În așteptare</span>
-                <h2 id="pendingCount">0</h2>
-                <small>Sarcini nefinalizate</small>
-            </article>
-
-            <article class="stat green">
-                <span>Finalizate</span>
-                <h2 id="doneCount">0</h2>
-                <small>Sarcini completate</small>
-            </article>
-        </section>
-
-        <section class="progress-panel">
-            <div class="progress-header">
-                <strong>Progresul echipei</strong>
-                <span id="progressText">0%</span>
-            </div>
-
-            <div class="progress-track">
-                <div id="progressBar"></div>
-            </div>
-        </section>
-
-        <div class="workspace">
-            <section class="panel" id="add-task">
-                <h2>Adaugă o sarcină</h2>
-                <p class="muted">Completează detaliile activității.</p>
-
-                <form id="taskForm">
-                    <label for="title">Denumirea sarcinii</label>
-                    <input type="text" id="title"
-                           placeholder="Ex: Pregătirea proiectului"
-                           maxlength="100" required>
-
-                    <label for="assignedTo">Responsabil</label>
-                    <select id="assignedTo" required>
-                        <option value="">Alege un membru</option>
-                        <option value="Raluca">Raluca</option>
-                        <option value="Edward">Edward</option>
-                        <option value="Daria">Daria</option>
-                    </select>
-
-                    <label for="dueDate">Termen-limită</label>
-                    <input type="date" id="dueDate" required>
-
-                    <button class="primary" type="submit"
-                            id="submitButton">
-                        + Adaugă sarcina
-                    </button>
-                </form>
-
-                <p id="formMessage" role="status"></p>
-            </section>
-
-            <section class="panel" id="tasks">
-                <h2>Sarcinile grupului</h2>
-                <p class="muted">Gestionează activitățile echipei.</p>
-
-                <input type="search" id="searchInput"
-                       placeholder="Caută o sarcină...">
-
-                <div class="filters">
-                    <button class="filter active" data-filter="all">
-                        Toate
-                    </button>
-                    <button class="filter" data-filter="pending">
-                        În așteptare
-                    </button>
-                    <button class="filter" data-filter="done">
-                        Finalizate
-                    </button>
-                </div>
-
-                <p id="listMessage" role="status"></p>
-                <div id="taskList"></div>
-            </section>
+      <header>
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p class="muted">Planificăm mai ușor, împreună.</p>
         </div>
+
+        <div class="group-select">
+          <label for="groupSelect">Grup activ</label>
+          <select id="groupSelect"></select>
+        </div>
+      </header>
+
+      <p id="message" aria-live="polite"></p>
+
+      <section id="dashboard" class="page">
+        <div class="welcome">
+          <h2 id="welcomeTitle">Bine ai venit!</h2>
+          <p>Organizează activitățile și urmărește progresul echipei.</p>
+        </div>
+
+        <div class="stats">
+          <article class="stat">
+            <span>Total sarcini</span>
+            <h2 id="totalCount">0</h2>
+          </article>
+
+          <article class="stat">
+            <span>În așteptare</span>
+            <h2 id="pendingCount">0</h2>
+          </article>
+
+          <article class="stat">
+            <span>Finalizate</span>
+            <h2 id="doneCount">0</h2>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="between">
+            <strong>Progresul echipei</strong>
+            <strong id="progressText">0%</strong>
+          </div>
+          <progress id="progressBar" value="0" max="100" aria-label="Progresul echipei"></progress>
+        </article>
+
+        <article class="panel">
+          <h2>Membrii grupului</h2>
+          <ul id="dashboardMembers"></ul>
+        </article>
+      </section>
+
+      <section id="groups" class="page" hidden>
+        <article class="panel">
+          <h2>Creează un grup</h2>
+          <form id="groupForm">
+            <label for="groupName">Numele grupului</label>
+            <input id="groupName" maxlength="100" required>
+            <button class="primary">Creează grupul</button>
+          </form>
+        </article>
+
+        <article class="panel group-content">
+          <h2 id="groupTitle">Membrii grupului</h2>
+          <ul id="memberList"></ul>
+
+          <div id="adminPanel" hidden>
+            <h3>Administrarea grupului</h3>
+
+            <form id="memberForm">
+              <label for="memberEmail">Emailul membrului</label>
+              <input id="memberEmail" type="email" required>
+              <button class="primary">Adaugă membrul</button>
+            </form>
+
+            <button type="button" class="secondary" id="exportTasks">
+              Exportă sarcinile CSV
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <section id="tasks" class="page group-content" hidden>
+        <div class="workspace">
+          <article class="panel">
+            <h2>Adaugă o sarcină</h2>
+
+            <form id="taskForm">
+              <label for="title">Denumire</label>
+              <input id="title" minlength="3" maxlength="100" required>
+
+              <label for="description">Descriere</label>
+              <textarea id="description" rows="3" maxlength="500"></textarea>
+
+              <label for="assignedTo">Responsabil</label>
+              <select id="assignedTo" required></select>
+
+              <label for="dueDate">Termen-limită</label>
+              <input id="dueDate" type="date" required>
+
+              <button class="primary">Adaugă sarcina</button>
+            </form>
+          </article>
+
+          <article class="panel">
+            <h2>Sarcinile grupului</h2>
+
+            <label for="searchInput">Caută o sarcină</label>
+            <input id="searchInput" type="search">
+
+            <label for="taskFilter">Status</label>
+            <select id="taskFilter">
+              <option value="all">Toate</option>
+              <option value="pending">În așteptare</option>
+              <option value="done">Finalizate</option>
+            </select>
+
+            <div id="taskList"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="shopping" class="page group-content" hidden>
+        <div class="workspace">
+          <article class="panel">
+            <h2>Listă nouă</h2>
+
+            <form id="listForm">
+              <label for="listName">Denumire</label>
+              <input id="listName" maxlength="100" required>
+              <button class="primary">Creează lista</button>
+            </form>
+
+            <label for="listSelect">Lista activă</label>
+            <select id="listSelect"></select>
+
+            <form id="itemForm">
+              <label for="itemName">Produs</label>
+              <input id="itemName" maxlength="100" required>
+
+              <label for="quantity">Cantitate</label>
+              <input id="quantity" type="number" min="1" max="10000" value="1" required>
+
+              <button class="primary">Adaugă produs</button>
+            </form>
+          </article>
+
+          <article class="panel">
+            <h2>Produse</h2>
+            <div id="shoppingItems"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="calendar" class="page group-content" hidden>
+        <article class="panel">
+          <div class="between">
+            <button id="prevMonth" class="secondary" aria-label="Luna anterioară">‹</button>
+            <h2 id="monthTitle"></h2>
+            <button id="nextMonth" class="secondary" aria-label="Luna următoare">›</button>
+          </div>
+
+          <div class="calendar-scroll">
+            <div id="calendarGrid" class="calendar-grid"></div>
+          </div>
+        </article>
+      </section>
+
+      <section id="expenses" class="page group-content" hidden>
+        <div class="workspace">
+          <article class="panel">
+            <h2>Adaugă o cheltuială</h2>
+
+            <form id="expenseForm">
+              <label for="expenseDesc">Descriere</label>
+              <input id="expenseDesc" maxlength="100" required>
+
+              <label for="amount">Sumă (lei)</label>
+              <input id="amount" type="number" min="0.01" step="0.01" required>
+
+              <label for="paidBy">Plătită de</label>
+              <select id="paidBy" required></select>
+
+              <label for="expenseDate">Data</label>
+              <input id="expenseDate" type="date" required>
+
+              <button class="primary">Salvează cheltuiala</button>
+            </form>
+          </article>
+
+          <article class="panel">
+            <h2>Cheltuieli comune</h2>
+            <p>Total: <strong id="expenseTotal">0,00 lei</strong></p>
+            <div id="expenseList"></div>
+          </article>
+        </div>
+      </section>
+
+      <p id="noGroup" class="panel" hidden>Creează un grup pentru a începe.</p>
     </main>
+  </div>
 </body>
 </html>
